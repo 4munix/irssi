@@ -1,0 +1,7 @@
+---
+
+- hosts: "{{ myhost }}"
+  gather_facts: false
+  user: root
+  roles:
+    - role: irssi

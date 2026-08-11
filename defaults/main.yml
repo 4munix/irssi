@@ -1,0 +1,7 @@
+---
+
+user: "{{ myuser if myuser is defined else 'root' }}"
+home_dir: "{{ '/home/' ~ myuser if myuser is defined else '/root' }}"
+irssi_home: "{{ home_dir }}/.irssi"
+irssi_autorun: "{{ irssi_home }}/scripts/autorun"
+window_list_script: "scripts/autorun/adv_windowlist.pl"

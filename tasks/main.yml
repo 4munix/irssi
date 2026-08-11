@@ -1,0 +1,21 @@
+---
+
+- name: Install package
+  ansible.builtin.package:
+    name: "irssi"
+    state: present
+
+- name: Create directories
+  ansible.builtin.file:
+    path: "{{ irssi_autorun }}"
+    state: directory
+
+- name: Copy autorun script
+  ansible.builtin.copy:
+    src: "{{ window_list_script }}"
+    dest: "{{ irssi_autorun }}"
+    owner: "{{ user }}"
+
+- name: Chown
+  shell: "chown -R {{ user }}:{{ user }} {{ irssi_home }}"
+  when: user != "root"
